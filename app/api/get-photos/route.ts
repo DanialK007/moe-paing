@@ -16,10 +16,15 @@ export async function GET() {
       sort_by: [{ public_id: "desc" }], // newest first
     });
 
-    const urls = result.resources.map((r) => r.secure_url);
+    const urls = result.resources.map(
+      (r: { secure_url: string }) => r.secure_url
+    );
 
     return NextResponse.json({ urls });
   } catch (err) {
-    return NextResponse.json({ error: "Failed to fetch photos", details: err }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to fetch photos", details: err },
+      { status: 500 }
+    );
   }
 }
