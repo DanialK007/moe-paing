@@ -25,7 +25,7 @@ function Hero() {
   return (
     <div className="bg-[url('/img/hero.jpeg')] bg-cover bg-center bg-fixed">
       {/* hero */}
-      <div className="h-screen">
+      <div className="h-screen relative">
         {/* <img
           src="img/minecraft.png"
           alt="hero"
